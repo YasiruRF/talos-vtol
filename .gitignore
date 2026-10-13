@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+# Webots per-user project files
+.*.wbproj
+*.wbproj

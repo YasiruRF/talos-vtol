@@ -1,0 +1,92 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Grass.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/trees/protos/Forest.proto"
+EXTERNPROTO "../protos/Talos.proto"
+
+WorldInfo {
+  info [
+    "Mixed forest with a takeoff clearing for the Talos tiltrotor"
+  ]
+  title "Talos VTOL Forest"
+  basicTimeStep 8
+  contactProperties [
+    ContactProperties {
+      material1 "default"
+      material2 "default"
+      coulombFriction [ 0.8 ]
+    }
+  ]
+}
+Viewpoint {
+  orientation 0 0 1 0.6
+  position -4 -3 2.2
+  follow "Talos"
+  followType "Tracking Shot"
+}
+TexturedBackground {
+  texture "noon_cloudy_countryside"
+}
+TexturedBackgroundLight {
+}
+Floor {
+  size 400 400
+  tileSize 4 4
+  appearance Grass {
+    type "mossy"
+  }
+}
+
+# Four forest blocks (~0.012 trees/m^2) surrounding a 40 x 40 m clearing at the origin.
+Forest {
+  shape [ -120 20, 120 20, 120 120, -120 120 ]
+  density 0.012
+  type "random"
+  randomSeed 1
+  groundTexture []
+  minHeight 7
+  maxHeight 14
+  minRadius 1.5
+  maxRadius 3
+}
+Forest {
+  shape [ -120 -120, 120 -120, 120 -20, -120 -20 ]
+  density 0.012
+  type "random"
+  randomSeed 2
+  groundTexture []
+  minHeight 7
+  maxHeight 14
+  minRadius 1.5
+  maxRadius 3
+}
+Forest {
+  shape [ -120 -20, -20 -20, -20 20, -120 20 ]
+  density 0.012
+  type "random"
+  randomSeed 3
+  groundTexture []
+  minHeight 7
+  maxHeight 14
+  minRadius 1.5
+  maxRadius 3
+}
+Forest {
+  shape [ 20 -20, 120 -20, 120 20, 20 20 ]
+  density 0.012
+  type "random"
+  randomSeed 4
+  groundTexture []
+  minHeight 7
+  maxHeight 14
+  minRadius 1.5
+  maxRadius 3
+}
+
+Talos {
+  translation 0 0 0.3
+  controller "talos_test"
+}
