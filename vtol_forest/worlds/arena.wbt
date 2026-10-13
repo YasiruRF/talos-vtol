@@ -1,0 +1,56 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Grass.proto"
+EXTERNPROTO "../protos/Talos.proto"
+EXTERNPROTO "../protos/TalosForest.proto"
+EXTERNPROTO "../protos/TalosArena.proto"
+
+WorldInfo {
+  info [
+    "RoboGames Patchline-2 landing arena (scaled x3) in the forest clearing, Talos flown by ArduPilot SITL"
+    "Start the SITL first: ./start.sh (see docker/README.md)"
+  ]
+  title "Talos VTOL Arena (ArduPilot)"
+  basicTimeStep 2
+  FPS 30
+  contactProperties [
+    ContactProperties {
+      material1 "default"
+      material2 "default"
+      coulombFriction [ 0.8 ]
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.1407 0.4361 0.8889 0.6962
+  position -14.55 4.91 3.06
+  follow "Talos"
+  followType "Tracking Shot"
+}
+TexturedBackground {
+  texture "noon_cloudy_countryside"
+}
+TexturedBackgroundLight {
+}
+Floor {
+  size 400 400
+  tileSize 4 4
+  appearance Grass {
+    type "mossy"
+  }
+}
+
+# ~670 mixed trees around a 40 x 40 m clearing, with trunk/canopy collision (tools/build_forest.py).
+TalosForest {
+}
+TalosArena {
+}
+
+Talos {
+  translation -9.55 8.51 1.46
+  controller "talos_ardupilot"
+  controllerArgs [ "--camera-port" "5599" ]
+}

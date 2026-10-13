@@ -1,0 +1,32 @@
+# ArduPilot SITL for the Talos (ArduCopter BiCopter frame), based on the RoboGames Patchline-2 setup.
+#
+# Differences from the reference compose file:
+#   * host networking (Linux): SITL <-> Webots (udp 9002/9003), MAVLink (tcp 5760..) and noVNC (6080) are all
+#     on localhost, and the Webots side runs as a normal controller (vtol_forest/controllers/talos_ardupilot)
+#     instead of an <extern> controller in a second container, so the snap Webots tmp-dir mount is not needed.
+#   * our own param file (talos.parm) and supervisord.conf (virtual display :99 so it cannot clash with the
+#     desktop's :0 on the shared network namespace).
+services:
+  ardupilot-sitl:
+    image: ghcr.io/iesl-robogames/ardupilot-sitl:latest
+    # To build locally instead of pulling (needs the reference repo's ardupilot.dockerfile):
+    # build: { context: ., dockerfile: ardupilot.dockerfile }
+    container_name: talos-sitl
+    network_mode: host
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=:99
+      - RESOLUTION=1600x900
+    volumes:
+      - ./talos.parm:/talos/talos.parm:ro
+      - ./supervisord.conf:/etc/supervisor/conf.d/supervisord.conf:ro
+      - sitl-build:/root/ardupilot/build      # keep the compiled arducopter between restarts
+    tmpfs:
+      - /tmp/.X11-unix:rw,nosuid,nodev,mode=1777
+# MAVLink: tcp:127.0.0.1:5760 (scripts), 5762/5763 spare, udp:127.0.0.1:14550 (QGroundControl / Mission Planner)
+# MAVProxy map + console: http://localhost:6080/vnc.html?autoconnect=true
+
+volumes:
+  sitl-build:

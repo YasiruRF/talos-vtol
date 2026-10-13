@@ -31,11 +31,17 @@
 | Max rotor speed | 250 rad/s (max thrust-to-weight ~3.7) |
 | Torque/thrust ratio | 0.05 m (kQ = 1.059e-4) |
 
-## Planned hover control (not yet implemented)
+## Hover control (`controllers/talos_hover`)
 2 rotors only, so: roll = differential rotor speed; yaw = differential nacelle tilt;
 pitch/forward motion = collective nacelle tilt (rotors are above the CoM in hover, so tilting gives a
 pitching moment as well as horizontal force); altitude = collective rotor speed. Cascaded PID,
-inputs from `imu`, `gyro`, `gps`.
+inputs from `imu`, `gyro`, `gps`. Gains: Kp = I wn^2, Kd = 2 zeta wn I with the CAD inertias
+(`talos_params.py`); smooth (2nd-order) references for takeoff, waypoints and landing.
+
+## ArduPilot (`docker/`, `controllers/talos_ardupilot`)
+ArduCopter BiCopter frame: SERVO1/2 = ThrottleLeft/Right -> rotors (thrust linearised, w = sqrt(u) W_MAX),
+SERVO3/4 = TiltMotorLeft/Right -> nacelles (0.5 = vertical, +-0.5 rad throw). SITL webots-python UDP protocol,
+lock-step at the world's 2 ms basic time step.
 
 ## World
 `forest.wbt`: 400x400 m grass floor (flat on purpose - Forest PROTO trees sit at fixed height),
